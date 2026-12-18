@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student research catalogue connecting local farmers and customers in Nepal.">
+  <title>KisanBazar | Local Farm Research</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="KisanBazar home"><span aria-hidden="true">🌱</span> KisanBazar</a>
+    <nav aria-label="Main navigation">
+      <a href="#records">Farm records</a>
+      <a href="#sdg">Why it matters</a>
+      <a href="#report">Add a record</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">LOCAL FOOD · LOCAL PEOPLE</p>
+        <h1 id="page-title">Discover produce from local farmers.</h1>
+        <p class="hero-copy">A small student research catalogue exploring farm products, prices, and availability in Nepal.</p>
+        <a class="button" href="#records">Explore records <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustration of a basket of fresh vegetables">
+        <div class="sun"></div><div class="produce" aria-hidden="true">🥬 🍅 🥕</div><div class="basket" aria-hidden="true">🧺</div>
+      </div>
+    </section>
+
+    <section class="section sdg-section" id="sdg" aria-labelledby="sdg-title">
+      <div class="sdg-mark" aria-hidden="true">12</div>
+      <div>
+        <p class="eyebrow">SUSTAINABLE DEVELOPMENT GOAL 12</p>
+        <h2 id="sdg-title">Buy thoughtfully. Waste less.</h2>
+        <p>SDG 12 encourages responsible consumption and production. In our community, customers may not always know who grew their food, where it came from, or how prices vary. Recording local products and prices can make information easier to compare and may help people make informed choices. The UN reported that <strong>13.2% of food was lost after harvest and before reaching retail in 2021</strong>, showing why better food supply chains matter.</p>
+      </div>
+    </section>
+
+    <section class="section" id="records" aria-labelledby="records-title">
+      <div class="section-heading">
+        <p class="eyebrow">FIELD RESEARCH</p>
+        <h2 id="records-title">Local farm records</h2>
+        <p>Search, filter, sort, and save records that you want to revisit.</p>
+      </div>
+      <div class="controls" role="search">
+        <label class="control-field" for="searchInput">Search records
+          <input id="searchInput" type="search" placeholder="Product, farmer, ward…" autocomplete="off">
+        </label>
+        <label class="control-field" for="categoryFilter">Category
+          <select id="categoryFilter"><option value="all">All categories</option></select>
+        </label>
+        <label class="control-field" for="sortSelect">Sort by price
+          <select id="sortSelect">
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+      <aside class="summary" aria-live="polite" aria-atomic="true">
+        <div><span class="summary-label">Visible records</span><strong id="visibleCount">0 of 0</strong></div>
+        <div><span class="summary-label">Average listed price (mixed units)</span><strong id="averagePrice">Rs. 0</strong></div>
+        <div><span class="summary-label">Saved favourites</span><strong id="favouriteCount">0</strong></div>
+      </aside>
+      <p id="statusMessage" class="status-message" role="status">Loading records…</p>
+      <div id="recordGrid" class="record-grid" aria-live="polite"></div>
+      <p id="emptyMessage" class="empty-message" hidden>No records match. Try another search or category.</p>
+    </section>
+
+    <section class="section report-section" id="report" aria-labelledby="report-title">
+      <div class="section-heading">
+        <p class="eyebrow">CONTRIBUTE TO THE RESEARCH</p>
+        <h2 id="report-title">Report a new product or update</h2>
+        <p>Only submit information you actually collected. Use a public business name or ask permission before naming a person.</p>
+      </div>
+      <form id="recordForm" novalidate>
+        <div class="form-grid">
+          <label for="productName">Product name <span aria-hidden="true">*</span>
+            <input id="productName" name="name" required maxlength="80" autocomplete="off">
+            <small class="error" id="nameError"></small>
+          </label>
+          <label for="farmerName">Farmer / shop name <span aria-hidden="true">*</span>
+            <input id="farmerName" name="farmer" required maxlength="80" autocomplete="off">
+            <small class="error" id="farmerError"></small>
+          </label>
+          <label for="ward">Location / ward <span aria-hidden="true">*</span>
+            <input id="ward" name="ward" required maxlength="80" placeholder="e.g. Ward 4, town" autocomplete="address-level2">
+            <small class="error" id="wardError"></small>
+          </label>
+          <label for="category">Category <span aria-hidden="true">*</span>
+            <select id="category" name="category" required>
+              <option value="">Choose a category</option><option>Vegetables</option><option>Fruits</option><option>Grains</option><option>Dairy</option><option>Other</option>
+            </select>
+            <small class="error" id="categoryError"></small>
+          </label>
+          <label for="price">Price in NPR (per unit) <span aria-hidden="true">*</span>
+            <input id="price" name="price" type="number" min="0.01" max="1000000" step="0.01" required inputmode="decimal">
+            <small class="error" id="priceError"></small>
+          </label>
+          <label for="unit">Unit <span aria-hidden="true">*</span>
+            <select id="unit" name="unit" required><option value="">Choose a unit</option><option>kg</option><option>bunch</option><option>litre</option><option>piece</option><option>dozen</option><option>bag</option></select>
+            <small class="error" id="unitError"></small>
+          </label>
+          <label for="availability">Availability <span aria-hidden="true">*</span>
+            <select id="availability" name="availability" required><option value="">Choose status</option><option>Available</option><option>Limited</option><option>Unavailable</option></select>
+            <small class="error" id="availabilityError"></small>
+          </label>
+          <label for="checkedDate">Date checked <span aria-hidden="true">*</span>
+            <input id="checkedDate" name="checkedDate" type="date" required>
+            <small class="error" id="checkedDateError"></small>
+          </label>
+          <label class="full-width" for="source">Source / how you checked <span aria-hidden="true">*</span>
+            <input id="source" name="source" required maxlength="180" placeholder="e.g. Visited the stall and asked the seller">
+            <small class="error" id="sourceError"></small>
+          </label>
+        </div>
+        <button class="button" type="submit">Save record on this device</button>
+        <p class="form-note">Student prototype: new records are saved in this browser only, using localStorage. They are not sent to a server.</p>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span aria-hidden="true">🌱</span> KisanBazar</a>
+    <a href="sources.md">Research source log</a>
+  </footer>
+</body>
+</html>
