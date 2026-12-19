@@ -11,12 +11,4 @@ A plain HTML5, CSS3, and vanilla JavaScript project. No frameworks or libraries.
 - `NETWORK.md` — instructions and template for your own live-site network investigation
 - `AI_log.md` — short development and debugging notes
 
-## Run locally
-`fetch("data.json")` does not work reliably from a `file://` URL.
 
-```bash
-python3 -m http.server 8000
-```
-
-open `http://localhost:8000`.
-# kisanbazaar
