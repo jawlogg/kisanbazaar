@@ -9,7 +9,8 @@ single-page website screenshots.
 
 ### inspect network
 
-![![inspect network]("https://github.com/user-attachments/assets/70433294-fb87-49ad-8ebc-b9d20fb2dc40")]
+
+![inspect network](https://github.com/user-attachments/assets/70433294-fb87-49ad-8ebc-b9d20fb2dc40)
 
 The browser's Network panel shows a successful `fetch` request for
 `data.json`, initiated by `script.js:198`.
@@ -18,19 +19,27 @@ The browser's Network panel shows a successful `fetch` request for
 
 ### response_header
 
-![![respone header](<screen_shot/Screenshot 2026-12-18 at 9.10.31 PM.png>)]
+
+![inspect network](https://github.com/user-attachments/assets/85e0ec9f-e878-4c23-a543-7f8ba83f2067)
+
 
 ### response_header 
 
-![![response header](<screen_shot/Screenshot 2026-12-18 at 9.11.06 PM.png>)]
+
+![inspect network](https://github.com/user-attachments/assets/b188b622-dcb8-4e5d-a487-e6a6fe0b1a70)
+
 
 ### json_data
 
-![![json-data response](<screen_shot/Screenshot 2026-12-18 at 9.08.29 PM.png>)]
+
+![inspect network](https://github.com/user-attachments/assets/34a377e1-f826-4ec4-aae0-65d806dcc642)
+
 
 ### json_data
 
-![![json-data response](<screen_shot/Screenshot 2026-12-18 at 9.08.51 PM.png>)]
+
+![inspect network](https://github.com/user-attachments/assets/4dc6fcf7-fd16-48c4-b010-d6fba365c4ff)
+
 
 -----------------------------------------------------------------------------------------------------------------------------------------------
 
