@@ -9,7 +9,7 @@ single-page website screenshots.
 
 ### inspect network
 
-![![inspect network](<[screen_shot/Screenshot 2026-12-18 at 9.07.58 PM.png](https://github.com/user-attachments/assets/efeb1d3d-d07f-431a-93c8-35f084145235)>)]
+![![inspect network](<[749442261-6416dbc8-4b89-46c5-876f-913be3d27ade.png])]
 
 The browser's Network panel shows a successful `fetch` request for
 `data.json`, initiated by `script.js:198`.
